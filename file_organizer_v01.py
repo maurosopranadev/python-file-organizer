@@ -28,7 +28,12 @@ for item in pasta_path.iterdir():
             else:
                 caderno.setdefault('Extensão Inválida',[]).append(item)
 
-print(caderno)
+print('---- Conteúdo do Caderno ----')
+for chave,valor in caderno.items():
+    numero_arquivos = len(valor)
+    nome_arquivo = [arquivo.name for arquivo in valor]
+    arquivos_formatados = ", ".join(nome_arquivo)
+    print(f'Extensão:{chave} | Quantidade de arquivos: {numero_arquivos} | Arquivos existentes: {arquivos_formatados}')
 
             
         # pasta_destino = pasta_path / destino
