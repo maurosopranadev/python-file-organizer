@@ -35,6 +35,26 @@ for chave,valor in caderno.items():
     arquivos_formatados = ", ".join(nome_arquivo)
     print(f'Extensão:{chave} | Quantidade de arquivos: {numero_arquivos} | Arquivos existentes: {arquivos_formatados}')
 
+count = 0
+while count < 3:
+    autorizacao = input('Deseja autorizar estas mudanças? s/n: ').strip().lower()
+    if autorizacao == 's':
+        print('Movendo arquivos!')
+        break
+        #começar a mover arquivos
+    else:
+        if autorizacao == 'n':
+            print('Certo. Nada será movido')
+            break
+        else:
+            count += 1
+            print(f'Opção inválida! Tente novamente. Você tem mais {3-count} chances!')
+        
+
+    
+    
+
+
             
         # pasta_destino = pasta_path / destino
         # if not pasta_destino.exists():

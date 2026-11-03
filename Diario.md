@@ -111,3 +111,26 @@ R: Neste caso, criando um log sobre cada vez que um processamento terminar, arma
 - Perguntas universais do nível 3: respondidas? ( )
 - Critério de pronto cumprido: ( sim / não, e o que falta )
 - Horas gastas vs tempo limite: ( )
+
+##  v0.2 tem cinco tarefas, nesta ordem:
+
+- definir o set de extensões aceitas, num formato só, com ou sem ponto.
+- Percorrer a pasta e montar o caderno (extensão → lista de arquivos), sem mover nada. Nesse passo, cada arquivo:
+- tem a extensão normalizada com .lower(), para Fotos.JPG e capa.jpg caírem juntos;
+- vai para uma etiqueta própria se não tiver extensão, como o README;
+- vai para outra etiqueta própria se a extensão estiver fora do set, como o fotos.verão.
+- Mostrar o plano na tela: para cada etiqueta, quantos arquivos e quais.
+- Perguntar ao usuário se confirma, sim ou não.
+- Só se a resposta for sim, mover os arquivos, reaproveitando a lógica da v0.1: criar a pasta se não existir e não sobrescrever um arquivo que já esteja no destino.
+
+## Resultado esperado · v0.2
+Extensões aceitas: (escreva o set, no formato que você escolheu)
+
+| Arquivo | v0.1 faz hoje | v0.2 deve fazer |
+| --- | --- | --- |
+| capa.jpg | vai criar a pasta jpg e guardar o arquivo | continua fazendo o mesmo trabalho |
+| Fotos.JPG |vai tambem guardar na pasta JPG, mas antes vai normalizar em lower a extensão | mesmo trabalho |
+| fotos.verão.jpg |o .suffix consegue assinalar apenas o .jpg corretamente| mantem o arquivo na pasta jpg |
+| nota.pdf |cria  a pasta pdf | cria a pasta pdf igualmente |
+| README |vai para pasta sem extensão | continua a ir pra pasta sem extensão|
+| fotos.verão |cria a pasta verão como se fosse extensão | comparar se a extensão existe no set, caso contrario, ir para uma pasta unica |
