@@ -12,23 +12,33 @@
 
 from pathlib import Path
 
-pasta_path = Path(r'D:\Teste_Projeto')
+pasta_path = Path(r'D:\Teste_organizador_v02')
+extensoes_aceitas = ('jpg', 'txt', 'pdf', 'png', 'docx')
+caderno = {}
+
 
 for item in pasta_path.iterdir():
     if item.is_file():
         if item.suffix == '':
-            destino = 'sem_extensao'
+           caderno.setdefault('Sem Extensão', []).append(item)
         else:
-            destino = item.suffix[1:].lower()
+            extensao = item.suffix[1:].lower()
+            if extensao in extensoes_aceitas:
+                caderno.setdefault(extensao,[]).append(item)
+            else:
+                caderno.setdefault('Extensão Inválida',[]).append(item)
+
+print(caderno)
+
             
-        pasta_destino = pasta_path / destino
-        if not pasta_destino.exists():
-            pasta_destino.mkdir()
-        destino_final = pasta_destino / item.name
-        if not destino_final.exists():
-            item.rename(destino_final)
-        else:
-            print('Aqui faremos um log futuro')
+        # pasta_destino = pasta_path / destino
+        # if not pasta_destino.exists():
+        #     pasta_destino.mkdir()
+        # destino_final = pasta_destino / item.name
+        # if not destino_final.exists():
+        #     item.rename(destino_final)
+        # else:
+        #     print('Aqui faremos um log futuro')
             
 
 
