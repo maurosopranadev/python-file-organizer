@@ -133,4 +133,28 @@ Extensões aceitas: (escreva o set, no formato que você escolheu)
 | fotos.verão.jpg |o .suffix consegue assinalar apenas o .jpg corretamente| mantem o arquivo na pasta jpg |
 | nota.pdf |cria  a pasta pdf | cria a pasta pdf igualmente |
 | README |vai para pasta sem extensão | continua a ir pra pasta sem extensão|
-| fotos.verão |cria a pasta verão como se fosse extensão | comparar se a extensão existe no set, caso contrario, ir para uma pasta unica |
+| fotos.verão |cria a pasta verão como se fosse extensão | comparar se a extensão existe no set, caso contrario, ir para uma pasta unica |## 2026-11-03 · Organizador de arquivos · v0.2
+- Aprendi:
+  - Montar um dicionário de listas com setdefault, e por que o append funciona (a lista é mutável e o dict guarda a referência)
+  - .items() para percorrer chave e valor juntos
+  - List comprehension no código real e str.join para apresentar
+  - Método sem parênteses é referência, não chamada (bug do .lower)
+  - Todo caminho de um loop precisa de uma saída (bug do break no "n")
+  - Extensão é parte do nome, não o formato do arquivo
+- Testes feitos: conjunto de 6 arquivos de borda; o caderno saiu igual ao esperado
+- Decisões tomadas:
+  - Guardar Path no caderno e converter só na apresentação
+  - Extensões aceitas sem ponto, com suffix[1:] e depois lower()
+  - Normalizar, depois validar; decidir (momento A) antes de executar (momento B)
+  - Só "s" explícito autoriza; o if depois do loop decide se o bloco 3 roda
+  - Um branch por versão; main só recebe versão pronta
+- Dúvidas pendentes:
+  - Variável de decisão (autorizado = True/False) vs testar a última resposta
+- Próximo passo:
+  - Bloco 3: mover a partir do caderno
+  - Mensagem ao esgotar as tentativas
+  - Trocar a tupla de extensões pelo set
+- Perguntas para a próxima sessão:
+  1. Como garantir que a execução só ocorra se o usuário permitir(APENAS em 's')
+  2. Como gerar relatório do que foi movido ao final
+  
